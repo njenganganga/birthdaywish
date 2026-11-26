@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8f1">
+  <title>Birthday Wish — make their day</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #29233d;
+      --muted: #716b7e;
+      --pink: #f27b91;
+      --purple: #7757c8;
+      --cream: #fff8f1;
+      --line: rgba(67, 50, 93, .12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh; margin: 0; color: var(--ink);
+      background: radial-gradient(ellipse at 12% 8%, #ffe1d8 0, transparent 34%),
+                  radial-gradient(ellipse at 92% 78%, #e8dcff 0, transparent 38%), var(--cream);
+      font-family: ui-rounded, "Avenir Next", Avenir, system-ui, -apple-system, sans-serif;
+      display: grid; place-items: center; padding: 32px 18px; overflow-x: hidden;
+    }
+    .sparkle { position: fixed; color: #e9b64d; opacity: .8; pointer-events: none; animation: float 5s ease-in-out infinite; }
+    .s1 { top: 13%; left: 10%; font-size: 30px; }.s2 { top: 20%; right: 12%; font-size: 22px; animation-delay: -2s; }
+    .s3 { bottom: 14%; left: 15%; font-size: 20px; animation-delay: -1s; }
+    @keyframes float { 50% { transform: translateY(-12px) rotate(12deg); } }
+    .shell { width: min(100%, 620px); position: relative; }
+    .brand { display: flex; align-items: center; justify-content: center; gap: 9px; margin-bottom: 22px; color: var(--purple); font-weight: 800; letter-spacing: .03em; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 12px; background: white; box-shadow: 0 5px 16px #7757c81c; }
+    .card { position: relative; overflow: hidden; background: rgba(255,255,255,.89); border: 1px solid #fff; border-radius: 30px; padding: clamp(26px, 6vw, 48px); box-shadow: 0 24px 80px rgba(73,51,95,.12); }
+    .card::before { content: ""; position: absolute; width: 190px; height: 190px; border-radius: 50%; background: #ffe4e8; right: -78px; top: -92px; opacity: .65; }
+    .eyebrow { position: relative; margin: 0 0 12px; color: var(--pink); font-size: .76rem; font-weight: 850; text-transform: uppercase; letter-spacing: .16em; }
+    h1 { position: relative; max-width: 470px; margin: 0; font-size: clamp(2.4rem, 8vw, 4rem); line-height: .99; letter-spacing: -.065em; }
+    h1 span { color: var(--purple); }
+    .intro { max-width: 430px; margin: 18px 0 30px; color: var(--muted); line-height: 1.65; }
+    label { display: block; margin-bottom: 8px; font-size: .84rem; font-weight: 750; }
+    .field { margin-top: 18px; }
+    input, select { width: 100%; min-height: 52px; border: 1px solid var(--line); border-radius: 14px; padding: 0 15px; color: var(--ink); background: white; font: inherit; outline: none; transition: border-color .2s, box-shadow .2s; }
+    input:focus, select:focus { border-color: var(--purple); box-shadow: 0 0 0 4px #7757c81b; }
+    .button { width: 100%; min-height: 56px; margin-top: 24px; border: 0; border-radius: 15px; color: white; background: linear-gradient(110deg, #f07991, #8b62d3); box-shadow: 0 10px 24px #a963b333; font: inherit; font-weight: 800; cursor: pointer; transition: transform .18s, box-shadow .18s; }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 14px 28px #a963b344; }
+    .button:active { transform: translateY(0); }
+    .button:disabled { opacity: .7; cursor: wait; }
+    .result { display: none; margin-top: 25px; padding: 23px; border: 1px solid #f1e8ff; border-radius: 19px; background: linear-gradient(135deg, #fff8fb, #f8f4ff); animation: appear .35s ease-out; }
+    .result.show { display: block; }
+    @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .result-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .result-label { color: var(--purple); font-size: .72rem; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
+    .badge { padding: 6px 10px; border-radius: 99px; color: #7656b1; background: #eee7ff; font-size: .72rem; font-weight: 750; text-transform: capitalize; }
+    blockquote { margin: 15px 0 0; font-family: Georgia, serif; font-size: 1.25rem; line-height: 1.55; }
+    .result-name { margin-top: 13px; color: var(--muted); font-size: .86rem; }
+    .result-name strong { color: var(--ink); }
+    .error { min-height: 1.3em; margin: 12px 0 0; color: #b33450; font-size: .87rem; }
+    .footer { margin-top: 20px; color: var(--muted); font-size: .8rem; text-align: center; }
+    @media (max-width: 480px) { body { padding: 22px 14px; }.card { border-radius: 24px; }.sparkle { opacity: .45; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <span class="sparkle s1" aria-hidden="true">✦</span><span class="sparkle s2" aria-hidden="true">✧</span><span class="sparkle s3" aria-hidden="true">✦</span>
+  <main class="shell">
+    <div class="brand"><span class="brand-mark" aria-hidden="true">🎁</span> Birthday Wish</div>
+    <section class="card" aria-labelledby="title">
+      <p class="eyebrow">A little joy, made personal</p>
+      <h1 id="title">Make their day <span>extra special.</span></h1>
+      <p class="intro">Create a thoughtful birthday wish in seconds. Pick a mood, add a name, and let the celebration begin.</p>
+      <form id="wish-form">
+        <div class="field">
+          <label for="name">Who are we celebrating?</label>
+          <input id="name" name="name" type="text" maxlength="80" placeholder="Enter their name" autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="category">Choose a wish style</label>
+          <select id="category" name="category">
+            <option value="surprise">Surprise me ✨</option>
+            <option value="heartfelt">Heartfelt 💗</option>
+            <option value="funny">Funny 😄</option>
+            <option value="inspiring">Inspiring 🌟</option>
+            <option value="friendship">For a friend 🫶</option>
+            <option value="celebration">Full of celebration 🎉</option>
+          </select>
+        </div>
+        <button class="button" id="generate" type="submit">✨ Generate a birthday wish</button>
+        <p class="error" id="error" role="alert"></p>
+      </form>
+      <article class="result" id="result" aria-live="polite" aria-atomic="true">
+        <div class="result-top"><span class="result-label">Your birthday wish</span><span class="badge" id="badge"></span></div>
+        <blockquote id="quote"></blockquote>
+        <p class="result-name" id="message"></p>
+      </article>
+    </section>
+    <p class="footer">Made for the people who make life brighter. 🎂</p>
+  </main>
+  <script>
+    const form = document.querySelector('#wish-form');
+    const button = document.querySelector('#generate');
+    const result = document.querySelector('#result');
+    const error = document.querySelector('#error');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      error.textContent = '';
+      button.disabled = true;
+      button.textContent = 'Making some birthday magic…';
+      const params = new URLSearchParams({
+        name: document.querySelector('#name').value.trim(),
+        category: document.querySelector('#category').value,
+      });
+      try {
+        const response = await fetch(`/api/wish?${params.toString()}`);
+        if (!response.ok) throw new Error('The wish could not be generated. Please try again.');
+        const wish = await response.json();
+        document.querySelector('#quote').textContent = wish.quote;
+        document.querySelector('#message').innerHTML = `Celebrating <strong></strong> today and always! 🎉🎂`;
+        document.querySelector('#message strong').textContent = wish.name;
+        document.querySelector('#badge').textContent = wish.category;
+        result.classList.remove('show');
+        requestAnimationFrame(() => result.classList.add('show'));
+      } catch (err) {
+        error.textContent = 'Could not reach the wish generator. Make sure the app is running and try again.';
+      } finally {
+        button.disabled = false;
+        button.textContent = '✨ Generate another wish';
+      }
+    });
+  </script>
+</body>
+</html>
